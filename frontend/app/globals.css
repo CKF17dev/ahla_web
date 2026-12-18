@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typographie */
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* Couleurs de la maquette */
+  --color-brand: #2e64ba;
+  --color-brand-deep: #0c3260;
+  --color-navy: #142e53;
+  --color-accent: #3f67f3;
+  --color-footer: #0f172a;
+  --color-footer-link: #cbd5e1;
+  --color-footer-muted: #94a3b8;
+  --color-ink: #000000;
+  --color-muted: #666666;
+  --color-muted-light: #afafaf;
+  --color-muted-steel: #9599ab;
+  --color-faq-open: #5379e4;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f6f6f6;
+  --color-surface-alt: #f3f7fc;
+  --color-surface-tab: #f9f9fe;
+  --color-field: #323542;
+  --color-field-border: #636778;
+  --color-ink-soft: #181a22;
+
+  /*
+   * Échelle typographique de la maquette, en rem.
+   * 1rem = 16 px de maquette à 1920 (voir la règle html dans @layer base).
+   */
+  --text-display: 3.4375rem; /* 55 */
+  --text-display--line-height: 4.125rem; /* 66 */
+  --text-display--letter-spacing: -0.125rem; /* -2 */
+
+  --text-display-sm: 2.1875rem; /* 35 */
+  --text-display-sm--line-height: 2.625rem; /* 42 */
+  --text-display-sm--letter-spacing: -0.125rem; /* -2 */
+
+  --text-h1: 3.125rem; /* 50 */
+  --text-h1--line-height: 3.75rem; /* 60 */
+  --text-h1--letter-spacing: -0.09375rem; /* -1.5 */
+
+  --text-h3: 1.375rem; /* 22 */
+  --text-h3--line-height: 1.65rem; /* 26.4 */
+
+  --text-card: 1.25rem; /* 20 */
+  --text-card--line-height: 1.5rem; /* 24 */
+
+  --text-article: 1.625rem; /* 26 */
+  --text-article--line-height: 1.95rem; /* 31.2 */
+
+  --text-faq: 1.25rem; /* 20 */
+  --text-faq--line-height: 1.875rem; /* 30 */
+
+  --text-stat: 2.1875rem; /* 35 */
+  --text-stat--line-height: 2.625rem; /* 42 */
+
+  --text-body: 1rem; /* 16 */
+  --text-body--line-height: 1.7rem; /* 27.2 */
+
+  --text-body-relaxed: 1rem; /* 16 */
+  --text-body-relaxed--line-height: 1.8rem; /* 28.8 */
+
+  --text-nav: 1rem; /* 16 */
+  --text-nav--line-height: 1.7rem; /* 27.2 */
+
+  --text-footer-nav: 0.9375rem; /* 15 */
+  --text-footer-nav--line-height: 1.59375rem; /* 25.5 */
+
+  --text-footer-base: 0.9375rem; /* 15 */
+  --text-footer-base--line-height: 1.5rem; /* 24 */
+
+  --text-meta: 0.875rem; /* 14 */
+  --text-meta--line-height: 1.4875rem; /* 23.8 */
+
+  --text-micro: 0.75rem; /* 12 */
+  --text-micro--line-height: 1.275rem; /* 20.4 */
+
+  --text-label: 1rem; /* 16 */
+  --text-label--line-height: 1rem; /* 16 */
+
+  --text-value: 1.25rem; /* 20 */
+  --text-value--line-height: 2.125rem; /* 34 */
+
+  --text-step: 1rem; /* 16 */
+  --text-step--line-height: 2.375rem; /* 38 */
+
+  --text-button: 1rem; /* 16 */
+  --text-button--line-height: 1.5rem; /* 24 */
+
+  --text-tab: 0.9375rem; /* 15 */
+  --text-tab--line-height: 1.59375rem; /* 25.5 */
+
+  --text-small: 0.9375rem; /* 15 */
+  --text-small--line-height: 1.1875rem; /* 19 */
+
+  --text-pagination: 1rem; /* 16 */
+  --text-pagination--line-height: 1rem; /* 16 */
+
+  --text-map-xs: 0.625rem; /* 10 */
+  --text-map-xs--line-height: 0.875rem; /* 14 */
+
+  --text-map-sm: 0.75rem; /* 12 */
+  --text-map-sm--line-height: 0.75rem; /* 12 */
+
+  /* Ombres */
+  --shadow-about: 0 0.625rem 1.875rem 0 #808080;
+  --shadow-tab: 0 0.3125rem 0.9375rem 0 rgba(94, 44, 237, 0.3);
+  --shadow-map-sm: 0 0.0625rem 0.25rem -0.0625rem rgba(0, 0, 0, 0.3);
+  --shadow-map: 0 0.125rem 0.375rem 0 rgba(0, 0, 0, 0.3);
+
+  /* Points de rupture en px absolus (indépendants de l'échelle rem) */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+  --breakpoint-3xl: 1920px;
+}
+
+@layer base {
+  /*
+   * Échelle proportionnelle.
+   * La maquette est dessinée sur 1920 px de large (contenu 1140, ~390 px de
+   * marge de chaque côté). Pour conserver exactement ces proportions et ces
+   * grands espaces latéraux sur tous les écrans, toute la page est exprimée en
+   * rem et la taille racine vaut 100vw / 120 (soit 16 px à 1920 : 1rem = 16 px
+   * de maquette). À 1280 la page est donc la maquette à 66,7 %, marges
+   * comprises. Au-delà de 1920, l'échelle est plafonnée à 16 px. Sous 1024 px,
+   * on passe sur la mise en page mobile à taille réelle (16 px).
+   */
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: min(calc(100vw / 120), 16px);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-brand) 22%, transparent);
+    color: var(--color-ink);
+  }
+}
